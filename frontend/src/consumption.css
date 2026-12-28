@@ -1,0 +1,147 @@
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.controls label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--dim);
+  font-weight: 600;
+}
+.controls select {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+}
+.controls .link {
+  min-height: 44px;
+}
+.hour-metrics strong {
+  font-size: clamp(20px, 1.8vw, 32px);
+  overflow-wrap: anywhere;
+}
+.hour-metrics strong span {
+  font-size: 14px;
+}
+.hour-metrics .panel:last-child small {
+  color: var(--dim);
+}
+.hour-metrics .panel:nth-child(2) strong {
+  color: var(--purple);
+}
+.timeline {
+  position: relative;
+}
+.timeline > div {
+  height: 460px;
+  width: 100%;
+}
+.timeline > small {
+  position: absolute;
+  top: 237px;
+  left: 50px;
+  pointer-events: none;
+}
+.zoom-note {
+  padding: 9px 0;
+}
+.zoom-note small,
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.zoom-note i {
+  width: 9px;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--pink);
+}
+.zoom-note i + i {
+  background: var(--blue);
+}
+.export {
+  border-top: 1px solid var(--edge);
+  margin-top: 8px;
+  padding-top: 16px;
+}
+.heat {
+  margin-top: 18px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 36px repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}
+.matrix button {
+  height: 31px;
+  border-radius: 4px;
+}
+.matrix button:hover,
+.matrix button:focus-visible {
+  outline: 2px solid var(--text);
+}
+.matrix .missing {
+  background: repeating-linear-gradient(135deg, var(--edge) 0 2px, transparent 2px 6px);
+}
+.scale i {
+  height: 9px;
+  width: 105px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--edge), var(--green));
+}
+.scale .diverging {
+  background: linear-gradient(to right, var(--blue), var(--edge), var(--pink));
+}
+@media (max-width: 900px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .controls .link {
+    min-height: auto;
+  }
+}
+@media (max-width: 650px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .matrix {
+    gap: 2px;
+    grid-template-columns: 25px repeat(24, minmax(0, 1fr));
+  }
+  .matrix > small:nth-child(odd) {
+    visibility: hidden;
+  }
+  .matrix small {
+    font-size: 10px;
+  }
+  .matrix button {
+    height: 26px;
+    border-radius: 2px;
+  }
+  .scale {
+    flex-wrap: wrap;
+  }
+  .scale i {
+    width: 62px;
+  }
+  .hour-metrics strong {
+    font-size: 18px;
+  }
+  .hour-metrics strong span {
+    font-size: 12px;
+  }
+  .zoom-note small {
+    font-size: 11px;
+  }
+  .hour-chart .modes button {
+    padding: 7px 10px;
+  }
+}

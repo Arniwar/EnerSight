@@ -1,0 +1,96 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnerSight · Explicaciones de Helsinki</title>
+<style>
+body{margin:3vw auto;max-width:980px;padding:0 16px 48px;background:#eff4f7;color:#17364a;font:16px/1.5 system-ui}
+strong{color:#006856}h1{font-size:clamp(23px,4vw,36px);line-height:1.15;margin:12px 0}
+h2{font-size:20px;margin-top:24px}label{display:inline-grid;margin:6px 12px 6px 0;font-size:14px;gap:4px}
+select,button{font:inherit;padding:9px;background:white;border:1px solid #8a9db0;border-radius:6px;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45}section{overflow:auto;background:white;border-radius:12px;padding:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #e0e7ef}
+th{font-size:14px}td:first-child,th:first-child{text-align:left}
+small{color:#40566c}.bar{min-width:120px;background:linear-gradient(to right,transparent 49.5%,#99aabb 49.5% 50%,transparent 50%)}
+i{display:block;height:12px;position:relative;border-radius:2px}
+#cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:16px 0}
+#cifras div{background:#17364a;color:white;padding:12px;border-radius:10px;font-size:14px}b{display:block;font-size:21px}
+</style>
+<strong>EnerSight · Helsinki · XGBoost · 3.5</strong>
+<h1>¿Cómo se forma la predicción?</h1>
+<p>Elige una hora local de enero a noviembre de 2026. Solo se muestran horas con datos válidos para evaluar el modelo.</p>
+<label>Edificio<select id="ed"></select></label><label>Fecha<select id="fecha"></select></label>
+<label>Hora<select id="hora"></select></label><button id="prev" aria-label="Hora válida anterior">←</button>
+<button id="next" aria-label="Hora válida siguiente">→</button>
+<div id="estado" role="status"></div>
+<main id="panel" hidden>
+<div id="cifras"></div>
+<p id="aviso"></p>
+<h2>Contribuciones SHAP a esta hora</h2>
+<p>Desde el valor base, las barras verdes suman y las naranjas restan. La entrada muestra el valor que recibió el modelo. En los indicadores, 1 significa sí y 0 significa no.</p>
+<section><table><thead><tr><th>Variable</th><th>Entrada</th><th>← Resta · Suma →</th><th>kWh</th></tr></thead><tbody id="local"></tbody></table></section>
+<p id="suma"></p>
+<h2>Importancia durante todo el periodo</h2>
+<p id="grupos"></p>
+<section><table><thead><tr><th>Variable</th><th>Este edificio</th><th>Media de 40 edificios</th></tr></thead><tbody id="global"></tbody></table></section>
+<p><small>La importancia mide la proporción del valor absoluto medio de las contribuciones de cada edificio. Las oficinas no utilizan el indicador de vacaciones. Las variables relacionadas pueden repartirse la importancia. SHAP describe cómo utiliza el modelo los datos y no establece causas físicas ni ahorros. Semilla 42 · Meteorología observada.</small></p>
+</main>
+<script>
+const datos=__RESUMEN__,el=id=>document.getElementById(id);
+const ed=el('ed'),fecha=el('fecha'),hora=el('hora');
+const f=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),signo=x=>(x>0?'+':'')+f(x);
+let filas=[],cols=[],dias=new Map(),archivo,destino=new URLSearchParams(location.hash.slice(1));
+function opciones(campo,lista){campo.replaceChildren(...lista.map(s=>new Option(s,s)))}
+function cargar(){
+ el('panel').hidden=true;el('estado').textContent='Cargando horas…';
+ fecha.disabled=hora.disabled=el('prev').disabled=el('next').disabled=true;
+ if(archivo)archivo.remove();
+ archivo=document.createElement('script');archivo.src=ed.value+'.js';
+ archivo.onerror=()=>el('estado').textContent='No se pudo leer el fichero local del edificio. Conserva el HTML junto a los archivos .js.';
+ document.head.append(archivo);
+}
+function recibir(id,columnas,horas){
+ if(id!==ed.value)return;
+ const anterior=destino.get('fecha')||fecha.value,h=destino.get('hora')||hora.value;
+ destino=new URLSearchParams();
+ cols=columnas;filas=horas;dias=new Map();
+ filas.forEach((r,i)=>{const d=r[0].slice(0,10);if(!dias.has(d))dias.set(d,[]);dias.get(d).push(i)});
+ opciones(fecha,[...dias.keys()]);
+ if(dias.has(anterior))fecha.value=anterior;
+ else if(dias.has('2026-11-18'))fecha.value='2026-11-18';
+ fecha.disabled=hora.disabled=false;
+ el('estado').textContent='';el('panel').hidden=false;
+ const pesos=datos.pesos[id];
+ el('global').innerHTML=Object.keys(datos.global).sort((a,b)=>pesos[b]-pesos[a]).map(c=>
+ '<tr><td>'+datos.nombres[c]+'</td><td>'+(cols.includes(c)?f(pesos[c])+' %':'No se usa')+'</td><td>'+f(datos.global[c])+' %</td></tr>').join('');
+ actualizar(h||'11:00');
+}
+function actualizar(h){
+ const horas=dias.get(fecha.value).map(i=>filas[i][0].slice(-2)+':00');
+ opciones(hora,horas);
+ if(horas.includes(h))hora.value=h;
+ dibujar();
+}
+function indice(){return dias.get(fecha.value)[hora.selectedIndex]}
+function mover(paso){
+ const r=filas[indice()+paso];if(!r)return;
+ fecha.value=r[0].slice(0,10);actualizar(r[0].slice(-2)+':00');
+}
+function dibujar(){
+ const i=indice(),r=filas[i], [fechaHora,real,pred,base,cero,respaldo,sin]=r;
+ el('prev').disabled=i===0;el('next').disabled=i===filas.length-1;
+ el('cifras').innerHTML=[['Base',base],['Predicción',pred],['Real',real],['Predicción − real',pred-real]].map(([k,v])=>'<div>'+k+'<b>'+f(v)+' kWh</b></div>').join('');
+ el('aviso').textContent=respaldo?'Faltaba la lectura de hace siete días. Se usó la mediana disponible de esa hora de las cuatro semanas anteriores. Sin esa sustitución el modelo estimaba '+f(sin)+' kWh.':'La lectura de hace siete días estaba disponible.';
+ const a=cols.map((c,j)=>[c,r[7+j],r[7+cols.length+j]]).sort((a,b)=>Math.abs(b[2])-Math.abs(a[2]));
+ const max=Math.abs(a[0][2])||1;
+ el('local').innerHTML=a.map(([c,x,v])=>{
+  const w=Math.abs(v)*49/max;
+  const barra='<i style="background:'+(v<0?'#b7521b':'#007761')+';width:'+w+'%;left:'+(v<0?50-w:50)+'%"></i>';
+  return '<tr><td>'+datos.nombres[c]+(respaldo&&c==='lag7'?' (respaldo)':'')+'</td><td>'+(x===null?'Sin dato':f(x))+'</td><td class="bar">'+barra+'</td><td>'+signo(v)+'</td></tr>';
+ }).join('');
+ el('suma').textContent='Base '+f(base)+' '+signo(a.reduce((s,t)=>s+t[2],0))+' de contribuciones'+(cero?' + '+f(cero)+' de corrección por el mínimo de cero':'')+' ≈ '+f(pred)+' kWh. Valores redondeados.';
+}
+el('grupos').textContent='Media de los 40 edificios · '+Object.entries(datos.grupos).map(([k,v])=>k+' '+f(v)+' %').join(' · ');
+opciones(ed,Object.keys(datos.pesos));ed.value=Object.keys(datos.pesos).includes(destino.get('ed'))?destino.get('ed'):'ED-018';ed.onchange=cargar;
+fecha.onchange=()=>actualizar(hora.value);hora.onchange=dibujar;
+el('prev').onclick=()=>mover(-1);el('next').onclick=()=>mover(1);cargar();
+</script></html>

@@ -1,0 +1,30 @@
+{
+  "name": "enersight-web",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "types": "openapi-typescript ../reports/openapi-43.json -o src/contract.d.ts",
+    "test": "node tests/smoke.mjs && node tests/portfolio.mjs && node tests/consumption.mjs && node tests/anomalies.mjs && node tests/monitoring.mjs && node tests/localization.mjs",
+    "test:a11y": "node tests/localization.mjs"
+  },
+  "dependencies": {
+    "echarts": "^6.0.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/react": "^19.2.9",
+    "@types/react-dom": "^19.2.3",
+    "axe-core": "^4.14.1",
+    "openapi-typescript": "^7.10.1",
+    "playwright-core": "^1.58.2",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.18",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

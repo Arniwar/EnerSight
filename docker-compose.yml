@@ -1,0 +1,114 @@
+# =============================================================================
+# EnerSight · Orquestració local amb Docker Compose (Taula 13 de la memòria)
+# Responsable: Mario Pareja Nieto (tasca 3.5 · versió 1.0 del TEA4)
+#
+#   ./scripts/preparar_seguretat.sh <IP-VM>     # certificat, usuari del tauler i clau de l'API
+#   docker compose build
+#   docker compose run --rm pipeline            # executa el pipeline sota demanda
+#   docker compose up -d                        # tauler, API i proxy HTTPS
+#
+#   React: https://<IP-VM>/   Streamlit: /legacy/    API: /api/docs
+#   Els serveis 'dashboard' i 'api' no publiquen cap port: només s'hi arriba pel proxy.
+# =============================================================================
+name: enersight-portfolio
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ${COMPOSE_PROJECT_NAME}:local
+    command: ["python", "-m", "enersight.pipeline"]
+    environment:
+      - ENERSIGHT_MODE=${ENERSIGHT_MODE:-bdg2}
+    volumes:
+      - ./data:/app/data          # volum "data" compartit (Parquet + SQLite)
+      - ./logs:/app/logs
+    profiles: ["batch"]           # no s'aixeca amb 'up': s'executa amb 'run'
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 6g
+
+  dashboard:
+    image: ${COMPOSE_PROJECT_NAME}:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["streamlit", "run", "src/enersight/dashboard/app.py",
+              "--server.port=8501", "--server.address=0.0.0.0", "--server.baseUrlPath=legacy",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+    expose:
+      - "8501"                    # només a la xarxa interna (abans: port 8501 publicat)
+    volumes:
+      - ./data:/app/data:ro       # el tauler només llegeix (principi de mínim privilegi)
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8501/legacy/_stcore/health"]
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 2g
+
+  api:                            # API REST de prediccions (TEA4 · RF14 · Ian i Ainoa)
+    image: ${COMPOSE_PROJECT_NAME}:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["uvicorn", "enersight.api.app:app", "--host", "0.0.0.0", "--port", "8000",
+              "--proxy-headers", "--forwarded-allow-ips=*"]
+    environment:
+      - ENERSIGHT_API_ROOT=/api   # la documentació (/api/docs) funciona darrere del proxy
+      - ENERSIGHT_MODE=${ENERSIGHT_MODE:-bdg2}
+    env_file:
+      - .env                      # ENERSIGHT_API_KEY (no es versiona)
+    expose:
+      - "8000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./logs:/app/logs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/salut"]
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 2g
+
+  proxy:                          # Proxy invers HTTPS + autenticació (TEA4 · Mario)
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    image: ${COMPOSE_PROJECT_NAME}:web
+    environment:
+      ENERSIGHT_API_KEY: ${ENERSIGHT_API_KEY:-}
+    command: ["sh", "/opt/enersight/start-proxy.sh"]
+    tmpfs:
+      - /run/enersight:mode=0700
+    ports:
+      - "80:80"                   # només redirigeix a HTTPS
+      - "443:443"
+    volumes:
+      - ./docker/nginx/certs:/etc/nginx/certs:ro
+      - ./docker/nginx/.htpasswd:/etc/nginx/.htpasswd:ro
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - dashboard
+      - api
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "--no-check-certificate", "https://127.0.0.1/api/salut"]
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 3

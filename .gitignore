@@ -1,0 +1,36 @@
+# Dades: no es versionen (es regeneren amb el pipeline a partir de fonts públiques)
+data/*
+!data/.gitkeep
+logs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+reports/
+htmlcov/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors i sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets (mai al repositori)
+.env
+
+# Seguretat del desplegament (TEA4): certificats, usuaris del tauler i claus
+docker/nginx/certs/
+docker/nginx/.htpasswd
+!.env.exemple

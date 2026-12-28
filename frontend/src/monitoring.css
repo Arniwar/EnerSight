@@ -1,0 +1,178 @@
+.monitor-tabs,
+.monitor-tabs a,
+.stages > div,
+.checks > div,
+.weights > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.monitor-tabs {
+  border: 1px solid var(--edge);
+  background: var(--card);
+  border-radius: 13px;
+  padding: 5px;
+  gap: 3px;
+}
+.monitor-tabs a {
+  padding: 10px 16px;
+  border-radius: 9px;
+  color: var(--dim);
+  font-weight: 600;
+}
+.monitor-tabs a:hover {
+  color: var(--text);
+}
+.monitor-tabs a[aria-current] {
+  background: var(--soft);
+  color: var(--green);
+}
+.monitor .metrics strong {
+  color: var(--accent);
+  font-size: clamp(23px, 2vw, 34px);
+  overflow-wrap: anywhere;
+  letter-spacing: -0.03em;
+}
+.monitor .metrics .panel:last-child small {
+  color: var(--dim);
+}
+.monitor .metrics .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.monitor .row > small,
+.monitor .pipeline small {
+  overflow-wrap: anywhere;
+}
+.monitor details p {
+  overflow-wrap: anywhere;
+}
+.scroll-table {
+  overflow: auto;
+  max-height: 490px;
+}
+.scroll-table table {
+  min-width: 740px;
+  font-size: 14px;
+}
+.scroll-table th,
+.scroll-table td {
+  padding: 14px 12px;
+}
+.scroll-table th {
+  color: var(--dim);
+  font-size: 13px;
+  position: sticky;
+  top: 0;
+  background: var(--card);
+}
+.scroll-table .chosen {
+  background: color-mix(in srgb, var(--green) 6%, transparent);
+}
+.scroll-table td small,
+.good,
+.ok {
+  color: var(--green);
+}
+.scroll-table td small,
+.stages small {
+  display: block;
+}
+.scorebar {
+  height: 5px;
+  background: var(--edge);
+  margin-top: 5px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.scorebar i {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+}
+.chosen .scorebar i {
+  background: var(--green);
+}
+.weights {
+  max-height: 370px;
+  overflow: auto;
+}
+.weights > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 2fr 85px;
+  padding: 9px 5px;
+}
+.weights b {
+  text-align: right;
+}
+.stages,
+.checks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.stages > div {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+}
+.stages svg:not(.critical) {
+  color: var(--green);
+}
+.checks {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+.checks > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.warning {
+  color: #ffc474;
+}
+:root[data-mode='light'] .warning {
+  color: #905500;
+}
+.error {
+  color: var(--pink);
+}
+@media (max-width: 1150px) {
+  .stages {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .checks {
+    grid-template-columns: 1fr;
+  }
+  .monitor-tabs a {
+    padding: 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .monitor .metrics .panel {
+    padding: 11px;
+  }
+  .monitor-tabs svg {
+    display: none;
+  }
+  .stages > div {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .scroll-table td:first-child,
+  .scroll-table th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--card);
+  }
+  .scroll-table th:first-child {
+    z-index: 1;
+  }
+  .monitor .metrics strong {
+    font-size: 21px;
+  }
+}

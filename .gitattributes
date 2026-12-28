@@ -1,0 +1,3 @@
+*.sh text eol=lf
+constraints-py311.txt text eol=lf
+frontend/src/contract.d.ts text eol=lf

@@ -1,0 +1,20 @@
+flowchart TB
+    A["Helsinki · BDG2 · Demo"] --> C["Ingesta y control horario"]
+    C --> D["Variables por edificio"]
+    B["Meteorología y calendario"] --> D
+    D --> E["Validación temporal y modelos"]
+    E --> F["Estimaciones, alertas y SHAP¹"]
+    F --> G[("SQLite · Parquet · Informes")]
+    G --> H["FastAPI · v1 y v2"]
+    G --> I["Streamlit"]
+    H --> J["Nginx · HTTPS"]
+    I --> J
+    J -->|/web/v2| K["React · TypeScript · ECharts"]
+    J -->|/legacy/| L["Panel original"]
+    J -->|/api/| M["Clientes de API"]
+    classDef source fill:#19373f,stroke:#64ffd5,color:#e7fff8
+    classDef process fill:#131d32,stroke:#84aeff,color:#f3f5ff
+    classDef layer fill:#282440,stroke:#b09aff,color:#f3f5ff
+    class A,B,K,L,M source
+    class C,D,E,F,H,I process
+    class G,J layer

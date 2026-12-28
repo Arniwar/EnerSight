@@ -1,0 +1,4 @@
+fuente,edificios,modelo,filas_predicciones,mib_dataframe,horas_prueba,min_horas,max_horas,limite,series_truncadas,horas_fuera_primera_respuesta,ejemplo,horas_ejemplo,devueltas,ultima_devuelta,ultima_disponible,horas_por_meses,horas_sin_prediccion,alertas,alertas_cruzan_dia
+helsinki,40,xgboost,957072,74.94,284392,6359,7944,5000,40,84392,ED-001,7417,5000,2026-08-20T06:00:00,2026-11-30T23:00:00,7417,36248,912,74
+bdg2,30,ridge,450421,36.38,64072,1295,2208,5000,0,0,ED-001,2208,2208,2017-12-31T23:00:00,2017-12-31T23:00:00,2208,2168,256,8
+demo,6,random_forest,106560,8.59,13248,2208,2208,5000,0,0,ED-001,2208,2208,2017-12-31T23:00:00,2017-12-31T23:00:00,2208,0,12,6

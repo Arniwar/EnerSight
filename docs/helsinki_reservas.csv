@@ -1,0 +1,17 @@
+nombre,tipo,codigo,superficie_m2,uso,horas,cobertura_pct,horas_2024,horas_2025,horas_2026,consumo_mediano_kwh,pico_kwh,pct_2024,pct_2025,pct_2026,hueco_max_h,ceros_h,racha_ceros_h,constante_max_h,negativos,horas_15min,min_pct
+"4221 Korttelitalo Nalli, Lpk Nalli, Nallin sivukoulu",EducationalInstitution,1017012117,2080.0,H ala-aste ja yläaste,25525,99.8631,8782,8758,7985,14.85,72.92,99.9772,99.9772,99.6133,30,0,0,3,0,5133,99.6133
+"4504 Poikkilaakson ala-aste, Lpk Poikkilaakso",EducationalInstitution,1022523552,3566.5,H ala-aste ja yläaste,25524,99.8592,8781,8758,7985,22.3,170.88,99.9658,99.9772,99.6133,30,0,0,3,0,5133,99.6133
+4438 Vuosaaren lukio,EducationalInstitution,1023286750,7154.0,H lukio,25520,99.8435,8781,8754,7985,44.75,93.34,99.9658,99.9315,99.6133,30,0,0,3,0,5133,99.6133
+4333 Kruununhaan yläasteen koulu,EducationalInstitution,1030272035,6087.5,H ala-aste ja yläaste,25525,99.8631,8783,8757,7985,21.66,121.5,99.9886,99.9658,99.6133,30,0,0,3,0,5133,99.6133
+4172 Ressun peruskoulu,EducationalInstitution,1030749723,8699.0,H ala-aste ja yläaste,25525,99.8631,8783,8757,7985,33.61,282.82,99.9886,99.9658,99.6133,30,0,0,3,0,5133,99.6133
+4372 Tehtaankadun ala-aste,EducationalInstitution,103103859X,5470.0,H ala-aste ja yläaste,25524,99.8592,8781,8758,7985,20.92,74.19,99.9658,99.9772,99.6133,30,0,0,3,0,5133,99.6133
+4170 Katajanokan ala-aste,EducationalInstitution,1031228739,3252.0,H ala-aste ja yläaste,25525,99.8631,8781,8759,7985,11.49,57.57,99.9658,99.9886,99.6133,30,0,0,3,0,5133,99.6133
+2183 Latokartanon peruskoulu,EducationalInstitution,103127000D,5682.5,H ala-aste ja yläaste,25519,99.8396,8779,8755,7985,30.18,358.12,99.9431,99.9429,99.6133,30,0,0,3,0,5133,99.6133
+4271 Aleksis Kiven peruskoulu,EducationalInstitution,103171050C,12370.5,H ala-aste ja yläaste,25523,99.8552,8781,8757,7985,44.85,202.63,99.9658,99.9658,99.6133,30,0,0,3,0,5133,99.6133
+4350 Åshöjdens grundskola,EducationalInstitution,103180628B,4675.0,H ala-aste ja yläaste,25527,99.8709,8783,8759,7985,22.24,85.96,99.9886,99.9886,99.6133,30,0,0,3,0,5133,99.6133
+4154 Meilahden yläaste,EducationalInstitution,1032477685,6787.0,H ala-aste ja yläaste,25522,99.8513,8781,8756,7985,26.78,129.2,99.9658,99.9543,99.6133,30,0,0,3,0,5133,99.6133
+4217 Mäkelänrinteen lukio,EducationalInstitution,103273173N,9669.5,H lukio,25521,99.8474,8779,8757,7985,66.8,191.47,99.9431,99.9658,99.6133,30,0,0,2,0,5133,99.6133
+4380 Pohjois-Haagan ala-aste,EducationalInstitution,103448380H,7442.5,H ala-aste ja yläaste,25520,99.8435,8781,8754,7985,33.31,123.95,99.9658,99.9315,99.6133,30,0,0,3,0,5133,99.6133
+4159 Kulosaaren korttelitalo,EducationalInstitution,103415952E,5278.0,H ala-aste ja yläaste,25525,99.8631,8781,8759,7985,31.84,192.54,99.9658,99.9886,99.6133,30,19,3,3,0,5133,99.6133
+4435 Roihuvuoren ala-aste.,EducationalInstitution,101868473S,3938.0,H ala-aste ja yläaste,25527,99.8709,8783,8759,7985,23.33,203.458,99.9886,99.9886,99.6133,30,123,5,5,0,5133,99.6133
+4405 Grundskolan Norsen,EducationalInstitution,103046322W,8934.0,H ala-aste ja yläaste,25478,99.6792,8783,8758,7937,31.356,243.024,99.9886,99.9772,99.0145,72,0,0,3,0,5133,99.0145
